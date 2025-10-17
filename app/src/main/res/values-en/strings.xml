@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Calories Burned</string>
+    <string name="enter_minutes">Enter exercise duration (minutes)</string>
+    <string name="calculate">Calculate</string>
+    <string name="error_empty_field">Please enter a value</string>
+    <string name="intensity_light">Light</string>
+    <string name="intensity_medium">Medium</string>
+    <string name="intensity_high">High</string>
+    <string name="result_text">You burned %.1f calories.</string>
+
+    <string-array name="exercise_types">
+        <item>Running</item>
+        <item>Swimming</item>
+        <item>Cycling</item>
+        <item>Walking</item>
+    </string-array>
+</resources>
