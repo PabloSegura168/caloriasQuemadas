@@ -1,36 +1,101 @@
 package com.example.caloriasquemadas;
 
-import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.ViewModel;
-import com.example.caloriasquemadas.R;
+import android.content.Context;
+import android.widget.Toast;
+import androidx.databinding.BaseObservable;
+import androidx.databinding.Bindable;
 
-import java.util.Locale;
+public class CaloriasViewModel extends BaseObservable {
+    private Context context;
+    private String minutes = "";
+    private int selectedExercisePosition = 0;
+    private int selectedIntensityId = R.id.rbLight;
+    private String resultText = "";
+    private String[] exerciseTypes;
 
-public class CaloriasViewModel extends ViewModel {
-    public MutableLiveData<String> selectedSport = new MutableLiveData<>();
-    public MutableLiveData<String> weight = new MutableLiveData<>();
-    public MutableLiveData<String> duration = new MutableLiveData<>();
-    public MutableLiveData<String> result = new MutableLiveData<>();
-    public MutableLiveData<Integer> sportImage = new MutableLiveData<>();
+    public CaloriasViewModel(Context context, String[] exerciseTypes) {
+        this.context = context;
+        this.exerciseTypes = exerciseTypes;
+    }
+
+    @Bindable
+    public String getMinutes() {
+        return minutes;
+    }
+
+    public void setMinutes(String minutes) {
+        this.minutes = minutes;
+        notifyPropertyChanged(BR.minutes);
+    }
+
+    @Bindable
+    public int getSelectedExercisePosition() {
+        return selectedExercisePosition;
+    }
+
+    public void setSelectedExercisePosition(int selectedExercisePosition) {
+        this.selectedExercisePosition = selectedExercisePosition;
+        notifyPropertyChanged(BR.selectedExercisePosition);
+    }
+
+    @Bindable
+    public int getSelectedIntensityId() {
+        return selectedIntensityId;
+    }
+
+    public void setSelectedIntensityId(int selectedIntensityId) {
+        this.selectedIntensityId = selectedIntensityId;
+        notifyPropertyChanged(BR.selectedIntensityId);
+    }
+
+    @Bindable
+    public String getResultText() {
+        return resultText;
+    }
+
+    public void setResultText(String resultText) {
+        this.resultText = resultText;
+        notifyPropertyChanged(BR.resultText);
+    }
 
     public void calculateCalories() {
-        try {
-            double w = Double.parseDouble(weight.getValue());
-            double t = Double.parseDouble(duration.getValue());
-            double factor;
-
-            switch (selectedSport.getValue()) {
-                case "Correr": factor = 0.12; sportImage.setValue(R.drawable.run); break;
-                case "Nadar": factor = 0.13; sportImage.setValue(R.drawable.swim); break;
-                case "Ciclismo": factor = 0.11; sportImage.setValue(R.drawable.bike); break;
-                case "Caminar": factor = 0.05; sportImage.setValue(R.drawable.walk); break;
-                default: factor = 0; break;
-            }
-
-            double total = w * t * factor;
-            result.setValue(String.format(Locale.getDefault(), "%.2f kcal", total));
-        } catch (Exception e) {
-            result.setValue("Error en los datos");
+        if (minutes.isEmpty()) {
+            Toast.makeText(context, context.getString(R.string.error_empty_field), Toast.LENGTH_SHORT).show();
+            return;
         }
+
+        int min = Integer.parseInt(minutes);
+        String exercise = exerciseTypes[selectedExercisePosition];
+
+        double factor = 0;
+        switch (exercise) {
+            case "Correr":
+            case "Running":
+                factor = 10;
+                break;
+            case "Nadar":
+            case "Swimming":
+                factor = 8;
+                break;
+            case "Ciclismo":
+            case "Cycling":
+                factor = 7;
+                break;
+            case "Caminar":
+            case "Walking":
+                factor = 4;
+                break;
+        }
+
+        double intensityMultiplier = 1.0;
+        if (selectedIntensityId == R.id.rbMedium) {
+            intensityMultiplier = 1.2;
+        } else if (selectedIntensityId == R.id.rbHigh) {
+            intensityMultiplier = 1.5;
+        }
+
+        double calories = min * factor * intensityMultiplier;
+        String result = context.getString(R.string.result_text, calories);
+        setResultText(result);
     }
 }
