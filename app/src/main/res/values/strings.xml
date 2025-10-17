@@ -1,3 +1,17 @@
 <resources>
-    <string name="app_name">caloriasQuemadas</string>
+    <string name="app_name">Calorías Quemadas</string>
+    <string name="enter_minutes">Ingresa los minutos de ejercicio</string>
+    <string name="calculate">Calcular</string>
+    <string name="error_empty_field">Por favor, ingresa un valor</string>
+    <string name="intensity_light">Ligera</string>
+    <string name="intensity_medium">Media</string>
+    <string name="intensity_high">Alta</string>
+    <string name="result_text">Has quemado %.1f calorías.</string>
+
+    <string-array name="exercise_types">
+        <item>Correr</item>
+        <item>Nadar</item>
+        <item>Ciclismo</item>
+        <item>Caminar</item>
+    </string-array>
 </resources>
